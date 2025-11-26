@@ -1,0 +1,66 @@
+<div class="pokemon-detail-container">
+  @if (pokemonService.loadingDetail()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Cargando información...</p>
+    </div>
+  }
+  
+  @if (pokemonService.selectedPokemon() && !pokemonService.loadingDetail()) {
+    <div class="detail-card">
+      <button class="back-btn" (click)="goBack()">← Volver a la lista</button>
+      
+      <div class="pokemon-header">
+        <div class="pokemon-info">
+          <span class="pokemon-id">#{{ pokemonService.selectedPokemon().id.toString().padStart(3, '0') }}</span>
+          <h1 class="pokemon-name">{{ pokemonService.selectedPokemon().name | titlecase }}</h1>
+          <div class="types">
+            @for (type of pokemonService.selectedPokemon().types; track type.type.name) {
+              <span class="type-badge" [style.background-color]="getTypeColor(type.type.name)">
+                {{ type.type.name | titlecase }}
+              </span>
+            }
+          </div>
+        </div>
+        
+        <div class="pokemon-image-container">
+          <img 
+            [src]="pokemonService.selectedPokemon().sprites.other['official-artwork'].front_default" 
+            [alt]="pokemonService.selectedPokemon().name"
+            class="pokemon-main-image">
+        </div>
+      </div>
+      
+      <div class="pokemon-description">
+        <h2>Descripción</h2>
+        <p>{{ pokemonService.selectedPokemon().description }}</p>
+      </div>
+      
+      <div class="pokemon-stats">
+        <h2>Estadísticas</h2>
+        <div class="stats-grid">
+          @for (stat of pokemonService.selectedPokemon().stats; track stat.stat.name) {
+            <div class="stat-item">
+              <span class="stat-name">{{ stat.stat.name | titlecase }}:</span>
+              <div class="stat-bar-container">
+                <div class="stat-bar" [style.width.%]="(stat.base_stat / 255) * 100"></div>
+              </div>
+              <span class="stat-value">{{ stat.base_stat }}</span>
+            </div>
+          }
+        </div>
+      </div>
+      
+      <div class="pokemon-physical">
+        <div class="physical-item">
+          <span class="label">Altura:</span>
+          <span class="value">{{ pokemonService.selectedPokemon().height / 10 }} m</span>
+        </div>
+        <div class="physical-item">
+          <span class="label">Peso:</span>
+          <span class="value">{{ pokemonService.selectedPokemon().weight / 10 }} kg</span>
+        </div>
+      </div>
+    </div>
+  }
+</div>

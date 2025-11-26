@@ -1,0 +1,97 @@
+<div class="pokemons-container">
+  <div class="header">
+    <h1 class="page-title">Lista de Pokémon</h1>
+    <button class="back-btn" (click)="goBack()">← Volver</button>
+  </div>
+  
+  <div class="search-container">
+    <div class="controls-row">
+      <div class="search-box">
+        <input 
+          type="text" 
+          class="search-input" 
+          placeholder="Buscar Pokémon por nombre..."
+          (input)="onSearch($event)"
+          [value]="pokemonService.searchTerm()">
+        @if (pokemonService.searchTerm()) {
+          <button class="clear-btn" (click)="clearSearch()">✕</button>
+        }
+      </div>
+      
+      <div class="sprite-selector">
+        <label for="sprite-type">Estilo:</label>
+        <select 
+          id="sprite-type" 
+          class="sprite-select"
+          (change)="changeSpriteType($event)"
+          [value]="pokemonService.spriteType()">
+          <option value="official-artwork">Oficial (Moderno)</option>
+          <option value="default">Sprite Básico</option>
+          <option value="gen1">Generación I (Red/Blue)</option>
+          <option value="gen2">Generación II (Crystal)</option>
+          <option value="gen3">Generación III (Emerald)</option>
+          <option value="gen5-animated">Gen V Animado (Black/White)</option>
+        </select>
+      </div>
+    </div>
+    @if (pokemonService.searchTerm()) {
+      <p class="search-results">{{ pokemonService.totalPokemons() }} resultados encontrados</p>
+    }
+  </div>
+  
+  @if (pokemonService.loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Cargando Pokémon...</p>
+    </div>
+  }
+  
+  @if (pokemonService.error()) {
+    <div class="error">
+      <p>{{ pokemonService.error() }}</p>
+    </div>
+  }
+  
+  @if (!pokemonService.loading() && !pokemonService.error() && pokemonService.pokemons().length === 0 && pokemonService.searchTerm()) {
+    <div class="no-results">
+      <p>No se encontraron Pokémon con ese nombre</p>
+    </div>
+  }
+  
+  @if (!pokemonService.loading() && !pokemonService.error() && pokemonService.pokemons().length > 0) {
+    <div class="pokemon-grid">
+      @for (pokemon of pokemonService.pokemons(); track pokemon.name) {
+        <div class="pokemon-card" (click)="viewPokemon(pokemon.url)">
+          <img [src]="getPokemonImage(pokemon.url)" [alt]="pokemon.name" class="pokemon-image">
+          <h3 class="pokemon-name">{{ pokemon.name | titlecase }}</h3>
+          <span class="pokemon-id">#{{ getPokemonId(pokemon.url).padStart(3, '0') }}</span>
+        </div>
+      }
+    </div>
+    
+    <div class="pagination">
+      <button 
+        class="page-btn" 
+        (click)="changePage(pokemonService.currentPage() - 1)"
+        [disabled]="pokemonService.currentPage() === 1">
+        ← Anterior
+      </button>
+      
+      @for (page of getPages(); track page) {
+        <button 
+          class="page-btn" 
+          [class.active]="page === pokemonService.currentPage()"
+          (click)="changePage(page)">
+          {{ page }}
+        </button>
+      }
+      
+      <button 
+        class="page-btn" 
+        (click)="changePage(pokemonService.currentPage() + 1)"
+        [disabled]="pokemonService.currentPage() === pokemonService.getTotalPages()">
+        Siguiente →
+      </button>
+    </div>
+  }
+</div>
