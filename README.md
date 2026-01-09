@@ -1,5 +1,5 @@
 # PokemonAPI
-![Pokemon]([[ruta_o_url_de_la_imagen](https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/International_Pok%C3%A9mon_logo.svg/1200px-International_Pok%C3%A9mon_logo.svg.png)](https://assets.nintendo.eu/image/private/f_auto,c_limit,w_800,q_auto:low/ozzxor6f8uckwp52emwk))
+![Pokemon](https://assets.nintendo.eu/image/private/f_auto,c_limit,w_800,q_auto:low/ozzxor6f8uckwp52emwk)
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.0.
 
