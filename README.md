@@ -1,4 +1,5 @@
 # PokemonAPI
+![]([ruta_o_url_de_la_imagen](https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/International_Pok%C3%A9mon_logo.svg/1200px-International_Pok%C3%A9mon_logo.svg.png))
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.0.
 
@@ -57,3 +58,5 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+
